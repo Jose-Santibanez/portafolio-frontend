@@ -1,0 +1,462 @@
+
+/* --- Variables y tema base --- */
+:root{
+  
+  --bg-color: #ffffff;
+  --text-color: #222222;
+  --primary: #3498db;
+  --muted: #666666;
+  --hero-bg: linear-gradient(135deg,#0d6efd,#6f42c1);
+  --card-bg: #ffffff;
+  --hero-bg: #1b1b1b;
+  --card-text: #e0e0e0;
+ --nav-bg: rgba(0, 0, 0, 0.8);
+  --nav-text: #f0f0f0;
+  
+}
+#root { 
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    min-width: 400px !important;
+
+   }
+/* Respectar prefers-color-scheme */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg-color:#0f1720;
+    --text-color:#e6eef8;
+    --card-bg:#121318;
+  }
+}
+
+/* Reset básico */
+
+body{
+  height: 100%;
+  width: auto;
+  margin: 0;    /* quita el margin por defecto del body */
+  padding: 0;   /* asegúrate que no haya padding */
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+
+}
+
+main{
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 ;
+}
+
+/*  Barra de navegación */
+.nav{
+   background:#111;
+   color:#fff;
+   padding:.5rem 1rem;
+   width: 100%;
+}
+.nav-container{
+ display:flex; 
+ justify-content: flex-start; 
+ gap:1rem;
+}
+
+.nav-container-tab {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.nav-container-tab:hover {
+  border-bottom: 2px solid #3498db;
+}
+.nav-container-tab.active {
+  border-bottom: 2px solid #3498db;
+  font-weight: bold;
+}
+/*  Seccion Hero */
+
+.hero{
+  padding: 4em 2em ;
+  text-align: center;
+  background: var(--hero-bg);
+}
+
+.hero h1{
+  font-size: 2.5em;
+  margin-bottom: 0.2em;
+}
+
+.hero h1 span{
+    color: var(--primary)
+}
+
+.hero .subtitle{
+  font-size: 1.2em;
+  margin-bottom: 1em;
+  color: var(--text-color)
+}
+
+.social-links a{
+  margin: 0 0.5em;
+  color:var(--text-color);
+  transition: transform 0.3s, color 0.3s;
+  
+}
+
+.social-links a:hover{
+  color: var(--primary);
+  /* transform: translateY(-2px); */
+}
+
+/* Seccion Skills */
+
+
+.skills-section{
+    padding: 2em 1em;
+
+}
+
+.skills-section h2{
+  text-align: center;
+  margin-bottom: 1em;
+}
+.skills-icons{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
+  gap: 1.5em;
+  justify-items: center;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.skill-icon{
+  display: flex;;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.skill-icon img{
+  width: 60px;
+  height: 60px;
+  margin-bottom: 0.5em;
+  /* filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1)); */
+}
+.skill-icon:hover{
+  transform: scale(1.1);
+}
+.skill-icon p{
+  margin: 0;
+  font-size: 0.9em;
+  color: var(--text-color);
+}
+
+/* Section Proyectos */
+
+.project-section{
+  padding: 2em 1em;
+}
+
+.project-section h2{
+  text-align: center;
+  margin-bottom: 1em;
+}
+
+.project-grid{
+   display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap :1em; 
+}
+
+.project-card{
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  padding: 1.5em;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(45, 127, 90, 0.874);
+}
+
+.project-card h3{
+  margin-top: 0;
+}
+.project-card p{
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+.project-card .btn{
+  margin-top: 0.5em;
+  display: inline-block;
+ 
+}
+
+.btn {
+  background: var(--primary-color);
+  color: #fff;
+  padding: 0.5em 1em;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+/* Secciones de experiencias y educacion */
+
+.experience-section,
+.education-section {
+  padding: 2em 1em;
+}
+.experience-section h2,
+.education-section h2 {
+  text-align: center;
+  margin-bottom: 1em;
+}
+.timeline {
+  position: relative;
+  margin: 2em 0;
+  padding-left: 2em;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1em;
+  width: 2px;
+  background: var(--primary);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 2em;
+  padding-left: 1.5em;
+  text-align: start;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -0.5em;
+  top: 0.3em;
+  width: 12px;
+  height: 12px;
+  background: var(--primary);
+  border: 2px solid var(--bg-color);
+  border-radius: 50%;
+}
+.timeline-item h3 {
+  margin: 0 0 0.25em;
+  font-size: 1.1em;
+}
+.timeline-item span {
+  display: block;
+  font-size: 0.9em;
+  margin-bottom: 0.5em;
+  color: var(--text-color);
+}
+.timeline-item p {
+  margin: 0;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+
+
+/* Sección de contact */
+.contact-section{
+  padding: 2em 1em;
+  background: var(--hero-bg);
+}
+
+.contact-section h2{
+  text-align: center;
+  margin-bottom: 1em;
+}
+
+.contact-form{
+  max-width: 400px;
+  margin:0 auto;
+}
+.form-group{
+  margin-bottom: 1em;
+}
+
+.form-group label{
+  display: block;
+  margin-bottom: 0.3em;
+}
+.form-group input,
+.form-group textarea{
+  width: 100%;
+  padding: 0.5em;
+  border: 1px solid #2d2d2d;
+  border-radius: 4px;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.form-group textarea{
+  resize: vertical;
+}
+
+.contact-form .btn{
+  width: 100%;
+  text-align: center;
+  padding: 1em;
+  font-size: 0.9em;
+}
+
+/* sección FOOTER */
+.footer{
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  text-align: center;
+  padding: 1em;
+  font-size: 0.9em;
+}
+/* Animación de scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: revealAnim 0.6s ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% 75%;
+}
+@keyframes revealAnim {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ /* Superposición: Capa Superpuesta sobre el Nodo Principal del documento*/
+.modal-overlay{
+  position: fixed; /* se posiciona respecto al viewPort, sin importal el scroll y permanece siempre en la misma position */
+  /* dejamos valor en cero para estirar y ocupar todo el espacio del contenedor, top y bottom fijan la distancias verticales y right y left las distancias horizontales */
+   top:0;
+  left:0;
+  right:0;
+  bottom: 0;
+  /* para definir como se comportan/organizan los elementos hijos de forma flexible */
+  display: flex; /* flex por defecto despliega los hijos en columnas (un caja bajo la otra) */
+  /* podemos usar las siguientes propiedades para manejar los hijos flexibles */
+  justify-content: center; /*por defecto se justifica de izauierda a derecha, este caso se ajusta al centro <--> */
+
+  align-items: center /*por defecto es de arriba hacia abajo, este caso al centro*/;
+  background: rgba(0, 0, 0, 0.7);
+
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Contenedor del Modal */
+.modal-content{
+
+  /* efecto Glassmorphism  */
+  background: rgba(255,255,255,0.15);  /* Fondo claro semi-transparente */
+    /*  Sirve para aplicar filtros gráficos a lo que esta detras de .modal-content */
+  backdrop-filter: blur(10px) saturate(180%); /* Efecto de desenfoque y saturación (CLAVE) */
+  -webkit-backdrop-filter: blur(10px) saturate(180%); /* Prefijo para asegurar compatibilidad */
+
+  /* Estilos del contenedor */
+  position: relative; /* ocupa el mismo espaxio en relacion al al flujo pero puedes usar top,bot,lft y rght */
+  border-radius: 20px;
+  border: 1px solid rgba(209, 213, 219, 0.3); /* Borde sutil y claro */
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* Sombra elegante */
+
+  /* Layout Interno */
+  padding: 40px;
+  width: 90%;
+  max-width: 400px;
+  color: white;
+  animation: slideDown 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); 
+
+}
+ 
+
+/* Titulo del modal */
+.modal-content h2{
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 2em;
+  font-weight: 300;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos del FORM  */
+
+.login-form{
+  display: flex;
+  flex-direction: column;
+}
+
+/*  Estilos de input */ 
+.input-field{
+  background: rgba(255,255,255,0.2) ;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Estilos al bton SUBMIT */
+.submit-button{
+  background: linear-gradient(135deg, #00bcd4, #00e5ff); /* Degradado moderno */ ;
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.2s, box-shadow 0.2s;
+
+}
+
+.submit-button:hover{
+  transform:translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,188,212,0.4);
+}
+
+/* Estilando el boton de cerrar */
+
+.close-button{
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.close-button:hover{
+  opacity: 1;
+}
+
+/* Animación del modal Login */
+
+@keyframes fadeIn {
+  from {  opacity: 0; }
+  to {  opacity: 1; }  
+}
+
+@keyframes sliceDown {
+  from { transform:translateY(-50px); opacity: 0;}
+  to { transform: translateY(0); opacity: 1;}
+}
